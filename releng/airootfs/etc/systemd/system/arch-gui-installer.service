@@ -1,0 +1,19 @@
+[Unit]
+Description=Arch GUI Installer
+After=graphical-session.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+User=root
+Environment=XDG_RUNTIME_DIR=/tmp/runtime-root
+Environment=WAYLAND_DISPLAY=wayland-0
+Environment=GDK_BACKEND=wayland
+ExecStartPre=/bin/mkdir -p /tmp/runtime-root
+ExecStartPre=/bin/chmod 700 /tmp/runtime-root
+ExecStart=/usr/local/bin/start-display-manager.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target

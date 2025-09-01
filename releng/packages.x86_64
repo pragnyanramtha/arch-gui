@@ -35,7 +35,6 @@ gpart
 gpm
 gptfdisk
 grml-zsh-config
-grub
 hdparm
 hyperv
 intel-ucode
@@ -61,7 +60,6 @@ man-db
 man-pages
 mc
 mdadm
-memtest86+
 memtest86+-efi
 mkinitcpio
 mkinitcpio-archiso
@@ -103,7 +101,6 @@ smartmontools
 sof-firmware
 squashfs-tools
 sudo
-syslinux
 systemd-resolvconf
 tcpdump
 terminus-font
@@ -126,3 +123,26 @@ xdg-utils
 xfsprogs
 xl2tpd
 zsh
+
+# GUI installer additions
+networkmanager
+mesa
+sway
+waybar
+wofi
+mako
+foot
+wl-clipboard
+hyprland
+gtk4
+libadwaita
+python
+python-gobject
+python-cairo
+python-requests
+python-psutil
+curl
+pipewire
+pipewire-alsa
+pipewire-pulse
+ttf-dejavu

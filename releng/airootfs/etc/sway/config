@@ -1,0 +1,52 @@
+# Sway configuration for Arch GUI Installer
+# Minimal configuration optimized for installer use
+
+# Variables
+set $mod Mod4
+set $term foot
+
+# Output configuration
+output * bg #1e1e2e solid_color
+
+# Input configuration
+input type:keyboard {
+    xkb_layout us
+    xkb_variant ,
+    xkb_options grp:alt_shift_toggle
+}
+
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+}
+
+# Key bindings
+bindsym $mod+Return exec $term
+bindsym $mod+q kill
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -b 'Yes' 'swaymsg exit'
+
+# Auto-start the GUI installer
+exec arch-gui-installer
+
+# Disable window decorations for fullscreen installer
+default_border none
+default_floating_border none
+
+# Set up workspace
+workspace 1
+
+# Focus follows mouse
+focus_follows_mouse yes
+
+# Floating windows
+for_window [app_id="arch-gui-installer"] floating enable, resize set 1200 800, move center
+
+# Status bar (minimal)
+bar {
+    position top
+    status_command echo "Arch GUI Installer"
+    colors {
+        statusline #ffffff
+        background #323232
+    }
+}

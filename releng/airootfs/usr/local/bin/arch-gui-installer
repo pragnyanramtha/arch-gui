@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""
+Arch GUI Installer - Main Application Entry Point
+
+A simplified GUI installer for Arch Linux with automatic hardware detection
+and minimal user configuration options.
+"""
+
+import sys
+import os
+import gi
+import logging
+import time
+from pathlib import Path
+
+# Add the installer modules to Python path
+sys.path.insert(0, '/usr/local/share/arch-gui-installer')
+
+# Apply early performance optimizations
+from performance_optimizer import apply_startup_optimizations, get_performance_optimizer
+
+# Apply startup optimizations before importing heavy modules
+startup_opts = apply_startup_optimizations()
+
+gi.require_version('Gtk', '4.0')
+gi.require_version('Adw', '1')
+
+from gi.repository import Gtk, Adw, GLib
+from gui.installer_app import InstallerApplication
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('/tmp/arch-gui-installer.log'),
+        logging.StreamHandler(sys.stdout)
+    ]
+)
+
+logger = logging.getLogger(__name__)
+
+def main():
+    """Main application entry point"""
+    start_time = time.time()
+    logger.info("Starting Arch GUI Installer with performance optimizations")
+    
+    # Get performance optimizer
+    perf_optimizer = get_performance_optimizer()
+    
+    # Log startup optimizations
+    logger.info(f"Startup optimizations applied: {startup_opts}")
+    
+    # Create and run the application
+    app = InstallerApplication()
+    
+    # Log startup time
+    startup_time = time.time() - start_time
+    logger.info(f"Application startup completed in {startup_time:.2f} seconds")
+    
+    # Run the application
+    exit_code = app.run(sys.argv)
+    
+    logger.info(f"Application exited with code: {exit_code}")
+    return exit_code
+
+if __name__ == "__main__":
+    sys.exit(main())
