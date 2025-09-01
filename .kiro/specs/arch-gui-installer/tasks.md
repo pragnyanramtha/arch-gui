@@ -99,4 +99,12 @@
   - Add final validation and error-proofing measures
   - Create user documentation and troubleshooting guide
   - _Requirements: 6.1, 6.2, 6.3, 7.5_
+
+- [ ] 16. Integrate releng profile with arch-gui-installer
+  - Merge comprehensive releng packages.x86_64 with arch-gui-installer packages
+  - Copy essential releng configuration files (profiledef.sh, pacman.conf, bootstrap_packages.x86_64)
+  - Integrate releng airootfs structure with arch-gui-installer overlay
+  - Update build scripts to use merged releng profile structure
+  - Test ISO generation with complete package set for proper bootability
+  - _Requirements: 5.1, 5.2, 5.3_
   
