@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""
+Arch GUI Installer Launcher Script
+
+This script launches the GUI installer with proper environment setup
+for the archiso live environment.
+"""
+
+import os
+import sys
+import logging
+from pathlib import Path
+
+# Set up environment for GUI applications
+os.environ['GDK_BACKEND'] = 'wayland'
+os.environ['QT_QPA_PLATFORM'] = 'wayland'
+os.environ['XDG_SESSION_TYPE'] = 'wayland'
+os.environ['XDG_CURRENT_DESKTOP'] = 'sway'
+
+# Add the src directory to Python path
+script_dir = Path(__file__).parent
+src_dir = Path('/usr/local/share/arch-gui-installer')
+sys.path.insert(0, str(src_dir))
+
+def setup_logging():
+    """Set up logging for the installer"""
+    log_file = Path('/tmp/arch-gui-installer.log')
+    
+    logging.basicConfig(
+        level=logging.INFO,
+        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+        handlers=[
+            logging.FileHandler(log_file),
+            logging.StreamHandler(sys.stdout)
+        ]
+    )
+    
+    logger = logging.getLogger(__name__)
+    logger.info("Starting Arch GUI Installer")
+    logger.info(f"Log file: {log_file}")
+    
+    return logger
+
+def check_environment():
+    """Check if the environment is suitable for running the GUI installer"""
+    logger = logging.getLogger(__name__)
+    
+    # Check if we're running in a live environment
+    if not Path('/run/archiso').exists():
+        logger.warning("Not running in archiso environment")
+    
+    # Check if sway is running
+    if 'SWAYSOCK' not in os.environ:
+        logger.warning("Sway compositor not detected")
+    
+    # Check for required Python modules
+    try:
+        import gi
+        gi.require_version('Gtk', '4.0')
+        gi.require_version('Adw', '1')
+        from gi.repository import Gtk, Adw
+        logger.info("GTK4 and Adwaita available")
+    except ImportError as e:
+        logger.error(f"Required GUI libraries not available: {e}")
+        print("Error: GTK4 and Adwaita libraries are required but not installed.")
+        print("Please ensure the archiso includes python-gobject and libadwaita packages.")
+        return False
+    
+    return True
+
+def main():
+    """Main launcher function"""
+    logger = setup_logging()
+    
+    if not check_environment():
+        return 1
+    
+    try:
+        # Import and run the main application
+        from main import main as app_main
+        return app_main()
+        
+    except KeyboardInterrupt:
+        logger.info("Installer interrupted by user")
+        return 0
+    except Exception as e:
+        logger.error(f"Installer failed with error: {e}", exc_info=True)
+        print(f"Error: {e}")
+        print("Check /tmp/arch-gui-installer.log for detailed error information.")
+        return 1
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,20 @@
+[Unit]
+Description=Arch GUI Installer
+After=NetworkManager.service multi-user.target
+Wants=NetworkManager.service
+Requires=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/start-display-manager.sh
+Restart=on-failure
+RestartSec=5
+User=root
+Environment=XDG_RUNTIME_DIR=/run/user/0
+Environment=WAYLAND_DISPLAY=wayland-0
+Environment=DISPLAY=:0
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,61 @@
+# Essential base system (minimal set)
+arch-install-scripts
+archinstall
+base
+btrfs-progs
+cryptsetup
+dosfstools
+e2fsprogs
+efibootmgr
+grub
+intel-ucode
+amd-ucode
+linux
+linux-firmware
+mkinitcpio
+mkinitcpio-archiso
+parted
+sudo
+systemd-resolvconf
+util-linux
+syslinux
+memtest86+
+memtest86+-efi
+edk2-shell
+
+# Network essentials
+networkmanager
+iw
+wpa_supplicant
+
+# Display and GPU (minimal)
+mesa
+
+# Window manager (sway only for consistency)
+sway
+waybar
+wofi
+mako
+foot
+wl-clipboard
+
+# GUI toolkit (minimal)
+gtk4
+libadwaita
+python
+python-gobject
+python-cairo
+python-requests
+python-psutil
+
+# Essential utilities only
+curl
+nano
+
+# Audio (minimal)
+pipewire
+pipewire-alsa
+pipewire-pulse
+
+# Fonts (minimal)
+ttf-dejavu
